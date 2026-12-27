@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Pokrovskiy's Linear Bound for the Manickam-Miklos-Singhi Conjecture (ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of Pokrovskiy's 2015 theorem that the
+    Manickam-Miklos-Singhi conjecture holds whenever n >= C * k for an absolute constant C
+    (the formal proof gives C = 10^46), matching verbatim the statement and
+    nonnegSubsetCount definition from google-deepmind/formal-conjectures. The proof combines
+    the quadratic-range theorem (n >= 8 k^2), a cyclic double-interval hypergraph cover and
+    transverse argument using Dyson transforms and sumset growth in ZMod k, and a permutation
+    averaging reduction, all organized into modular Lean modules.
+  authors:
+    - "Matheus Cavalcante Monteiro"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matheus Cavalcante Monteiro"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05D10", "11P70"]
+
+sources:
+  - title: "A linear bound on the Manickam-Miklos-Singhi conjecture"
+    authors:
+      - "Alexey Pokrovskiy"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 133 (2015), 280-306; arXiv:1308.2176"
+    relationship: "closely-follows"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original proof that there is an absolute constant C (explicitly C = 10^46 in the
+      formalized argument) such that n >= C * k implies at least choose(n - 1, k - 1)
+      nonnegative k-subsets for every zero-sum real weighting.
+  - title: "The Manickam-Miklos-Singhi conjectures for sets and vector spaces"
+    authors:
+      - "Ameera Chowdhury"
+      - "Ghassan Sarkis"
+      - "Shahriar Shahriari"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 128 (2014), 84-103; arXiv:1309.2212"
+    relationship: "closely-follows"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves the quadratic-range threshold n >= 8 k^2, formalized in Pokrovskiy/Quadratic.lean
+      as the H1 branch of the averaging reduction.
+  - title: "formal-conjectures: FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Verbatim source (Apache-2.0) of ManickamMiklosSinghiConjecture.nonnegSubsetCount and
+      ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy.
+  - title: "open-math-agents: proofs/ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy.lean"
+    type: "formalization"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/cd28346d3cd479bbe30b43678b2c44ae7355aba5/proofs/ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy.lean"
+    location: "https://github.com/lefttosolve2/open-math-agents/blob/cd28346d3cd479bbe30b43678b2c44ae7355aba5/proofs/ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy.lean"
+    relationship: "builds-on"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Complete sorry-free Apache-2.0 Lean proof of the exact target statement, adapted here
+      by splitting into modular files under Pokrovskiy/, adding standalone definitions and
+      namespaces, and adjusting for the local Lean 4.37.1 / Mathlib build.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies nonnegSubsetCount and
+      ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy
+      verbatim from formal-conjectures and supplies a complete standalone Lean proof.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/cd28346d3cd479bbe30b43678b2c44ae7355aba5/proofs/ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy.lean"
+    relationship: "builds-on"
+    note: >-
+      Modularizes and packages the Apache-2.0 proof file from open-math-agents as a Palomar
+      standalone repository with the same target signature.
+
+status:
+  scope: >-
+    Proves ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy
+    in full: there exists C : Nat (formally C = 10^46) such that for every n, k with 1 <= k and
+    C * k <= n and every zero-sum x : Fin n -> Real, choose(n - 1, k - 1) <= nonnegSubsetCount n k x.
+    Also proves the auxiliary quadratic-range theorem (n >= 8 k^2), the k = 1 case, and the
+    cyclic double-interval cover and transverse bounds. Does not prove the sharper conjectural
+    n >= 4 k threshold in general.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash (opencode)"]
+      framework: "OpenCode"
+      tool_setup: >-
+        AI coding agent selected the complete Apache-2.0 Lean proof for the exact target from
+        lefttosolve2/open-math-agents, split its 6360-line single file into modular Lean files
+        under Pokrovskiy/, adapted namespaces and imports to be standalone from
+        formal-conjectures, fixed Lean 4.37.1 / Mathlib API compatibility, and ran local
+        build, axiom, source-requirement, metadata, and comparator verification checks.
+      cost:
+        wall_time: "under 2 hours (2026-12-27)"
+        spend_usd: "subscription-based"
+        hardware: "local machine (WSL2 Ubuntu 24.04)"
+      prompting_notes: >-
+        Human maintainer provided the exact formal-conjectures target and reference material,
+        requested a standalone Palomar v0.4 repository with modular proof files, and reviewed
+        the adaptation and local checks before any publication decision.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author selected the problem, supplied the reference statement and proof source,
+    reviewed the repository structure, and controls publication. The AI agent performed the
+    modular adaptation, Lean compatibility repairs, metadata drafting, and local verification.
+
+fidelity:
+  divergences: >-
+    None in the theorem statement or nonnegSubsetCount definition, which are copied verbatim
+    from google-deepmind/formal-conjectures. Proof implementation is namespaced and split into
+    modules; the standalone Mathlib-only Challenge omits formal-conjectures metadata attributes
+    (category/AMS) that require FormalConjecturesUtil.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanically verified in Lean 4.37.1 against Mathlib with zero sorry in the proof library,
+    only standard axioms propext, Classical.choice, Quot.sound, and checked via
+    scripts/verify-comparator.sh on the bundled Lean, NanoDa and con-ron kernels.
+
+alignment:
+  namespace: "ManickamMiklosSinghiConjecture"
+  statements:
+    - source: "Pokrovskiy (2015), arXiv:1308.2176; formal-conjectures Paper/ManickamMiklosSinghiConjecture.lean"
+      lean: "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match with formal-conjectures; proved in Solution via the Pokrovskiy library."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the verbatim formalized statement;
+  lefttosolve2/open-math-agents for the Apache-2.0 Lean proof that was modularized and adapted;
+  PalomarRegistry/PalomarTemplate for the repository template and verification checks.
